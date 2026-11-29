@@ -129,7 +129,6 @@ export default function Navbar({}) {
     setOpenMenu(null);
   };
 
-
   const handleFileUpload = async event => {
     const file = event.target.files?.[0];
     const validationError = validateUploadFile(file);
@@ -405,41 +404,69 @@ export default function Navbar({}) {
         dropContent={
           <div className="dropdown-menu" onClickCapture={handleDropContentClick}>
             <Box pad={{ horizontal: "20px", vertical: "3px" }}>
-              <Button disabled = {!isWeighted} onClick={() => setColorOptimal(!colorOptimal)}>
+              <Button disabled={!isWeighted} onClick={() => setColorOptimal(!colorOptimal)}>
+                {/* The literal `true` is optional for a boolean prop, but it's being set explicitly
+                so the intent is clear: show the checkmark when currentValue is true. */}
                 <OptionalCheckmark desiredValue={true} currentValue={colorOptimal} />
                 <Text color={edgeTextColor}>Enable Edge Coloring Based on Weight Values</Text>
               </Button>
             </Box>
             <DottedLine />
             <Box pad={{ horizontal: "20px", vertical: "3px" }}>
-              <Button disabled = {!isWeighted} pad={{ horizontal: "20px", vertical: "3px" }} onClick={() => setEdgeWeightVisibility(WEIGHTS_MOUSEOVER)} >
-                <OptionalCheckmark desiredValue={WEIGHTS_MOUSEOVER} currentValue={edgeWeightVisibility} />
+              <Button
+                disabled={!isWeighted}
+                pad={{ horizontal: "20px", vertical: "3px" }}
+                onClick={() => setEdgeWeightVisibility(WEIGHTS_MOUSEOVER)}
+              >
+                <OptionalCheckmark
+                  desiredValue={WEIGHTS_MOUSEOVER}
+                  currentValue={edgeWeightVisibility}
+                />
                 <Text color={edgeTextColor}>Only Show Edge Weights With Mouse Over</Text>
               </Button>
             </Box>
             <Box pad={{ horizontal: "20px", vertical: "3px" }}>
-              <Button disabled = {!isWeighted} pad={{ horizontal: "20px", vertical: "3px" }} onClick={() => setEdgeWeightVisibility(WEIGHTS_ALWAYS)} >
-                <OptionalCheckmark desiredValue={WEIGHTS_ALWAYS} currentValue={edgeWeightVisibility} />
+              <Button
+                disabled={!isWeighted}
+                pad={{ horizontal: "20px", vertical: "3px" }}
+                onClick={() => setEdgeWeightVisibility(WEIGHTS_ALWAYS)}
+              >
+                <OptionalCheckmark
+                  desiredValue={WEIGHTS_ALWAYS}
+                  currentValue={edgeWeightVisibility}
+                />
                 <Text color={edgeTextColor}>Always Show Edge Weights</Text>
               </Button>
             </Box>
             <Box pad={{ horizontal: "20px", vertical: "3px" }}>
-              <Button disabled = {!isWeighted} pad={{ horizontal: "20px", vertical: "3px" }} onClick={() => setEdgeWeightVisibility(WEIGHTS_HIDE)} >
-                <OptionalCheckmark desiredValue={WEIGHTS_HIDE} currentValue={edgeWeightVisibility} />
+              <Button
+                disabled={!isWeighted}
+                pad={{ horizontal: "20px", vertical: "3px" }}
+                onClick={() => setEdgeWeightVisibility(WEIGHTS_HIDE)}
+              >
+                <OptionalCheckmark
+                  desiredValue={WEIGHTS_HIDE}
+                  currentValue={edgeWeightVisibility}
+                />
                 <Text color={edgeTextColor}>Never Show Edge Weights</Text>
               </Button>
             </Box>
             <DottedLine />
             <Box margin={{ horizontal: "20px", vertical: "3px" }} direction="row">
-              <Text color={coloringTextColor}>Edge Weight Normalization Factor (0.0001 - 1000)</Text>{" "}
+              <Text color={coloringTextColor}>
+                Edge Weight Normalization Factor (0.0001 - 1000)
+              </Text>{" "}
               <TextInput
                 value={edgeWeightNormalization}
-                disabled = {coloringControlsDisabled}
+                disabled={coloringControlsDisabled}
                 onChange={event => setEdgeWeightNormalization(event.target.value)}
               />
             </Box>
             <Box pad={{ horizontal: "20px", vertical: "3px" }}>
-              <Button disabled = {coloringControlsDisabled} pad={{ horizontal: "20px", vertical: "3px" }}>
+              <Button
+                disabled={coloringControlsDisabled}
+                pad={{ horizontal: "20px", vertical: "3px" }}
+              >
                 <Text color={coloringTextColor}>Reset Edge Weight Normalization Factor</Text>
               </Button>
             </Box>
@@ -457,12 +484,18 @@ export default function Navbar({}) {
               <Text color={coloringTextColor}>Gray Edge Threshold (0 - 100%)</Text>{" "}
               <TextInput
                 value={(grayThreshold * 100).toFixed()}
-                disabled = {coloringControlsDisabled}
+                disabled={coloringControlsDisabled}
                 onChange={event => setGrayThreshold(event.target.value / 100)}
               />
             </Box>
             <Box pad={{ horizontal: "20px", vertical: "3px" }}>
-              <Button disabled = {coloringControlsDisabled} pad={{ horizontal: "20px", vertical: "3px" }} onClick={() => setShowGrayEdgesDashed(!showGrayEdgesDashed)} >
+              <Button
+                disabled={coloringControlsDisabled}
+                pad={{ horizontal: "20px", vertical: "3px" }}
+                onClick={() => setShowGrayEdgesDashed(!showGrayEdgesDashed)}
+              >
+                {/* As with edge coloring above, explicitly stating to only show the checkmark
+                when the currentValue is true. */}
                 <OptionalCheckmark desiredValue={true} currentValue={showGrayEdgesDashed} />
                 <Text color={coloringTextColor}>Show Gray Edges as Dashed</Text>
               </Button>
@@ -555,9 +588,7 @@ export default function Navbar({}) {
           <div className="dropdown-menu" onClickCapture={handleDropContentClick}>
             <DropdownMenuButton
               text="Getting Started"
-              href={
-                "https://dondi.github.io/GRNsight/documentation.html#gettingStarted"
-              }
+              href={"https://dondi.github.io/GRNsight/documentation.html#gettingStarted"}
               onClick={() => setOpenMenu(null)}
             />
             <DropdownMenuButton

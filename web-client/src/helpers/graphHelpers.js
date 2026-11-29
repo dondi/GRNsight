@@ -13,6 +13,8 @@ import {
   ADDITIONAL_SHIFT,
   END_POINT_ADJUSTMENT,
   EDGE_OFFSET,
+  GRAY_EDGE_DASH_ARRAY,
+  SOLID_EDGE_DASH_ARRAY,
 } from "./constants";
 
 export function getNodeWidth(node) {
@@ -201,9 +203,17 @@ export function getEdgeColor(workbook, edge, grayThreshold, maxWeight, colorOpti
   return edge.value < 0 ? EDGE_BLUE : EDGE_RED;
 }
 
-export function getEdgeDashArray(workbook, edge, grayThreshold, maxWeight, colorOptimal, showGrayEdgesDashed) {
-  if (!showGrayEdgesDashed || !colorOptimal || workbook.sheetType === "unweighted") return "none";
-  return normalize(edge, maxWeight) <= grayThreshold ? "6, 9" : "none";
+export function getEdgeDashArray(
+  workbook,
+  edge,
+  grayThreshold,
+  maxWeight,
+  colorOptimal,
+  showGrayEdgesDashed
+) {
+  if (!showGrayEdgesDashed || !colorOptimal || workbook.sheetType === "unweighted")
+    return SOLID_EDGE_DASH_ARRAY;
+  return normalize(edge, maxWeight) <= grayThreshold ? GRAY_EDGE_DASH_ARRAY : SOLID_EDGE_DASH_ARRAY;
 }
 
 export function calcAllWeights(data, colorOptimal) {
