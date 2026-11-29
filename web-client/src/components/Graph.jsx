@@ -36,6 +36,7 @@ import {
   calcMaxWeight,
   getSelfReferringRadius,
   getUniquePpiLinks,
+  getEdgeDashArray,
 } from "../helpers/graphHelpers";
 import { createAllMarkers, getEdgeMarkerId } from "../helpers/markerHelpers";
 import {
@@ -94,6 +95,7 @@ export default function Graph() {
     sheetType,
     setSheetType,
     edgeWeightVisibility,
+    showGrayEdgesDashed,
   } = useContext(GrnStateContext);
 
   const weightVisibilityRef = useRef(edgeWeightVisibility);
@@ -359,6 +361,9 @@ export default function Graph() {
         d.stroke = getEdgeColor(workbook, d, grayThreshold, maxWeight, colorOptimal);
         return d.stroke;
       })
+      .style("stroke-dasharray", d =>
+        getEdgeDashArray(workbook, d, grayThreshold, maxWeight, colorOptimal, showGrayEdgesDashed)
+      )
       .style("stroke-width", d => {
         const baseStrokeWidth = getEdgeThickness(workbook, colorOptimal, d);
         d.baseStrokeWidth = baseStrokeWidth;
@@ -391,7 +396,7 @@ export default function Graph() {
         .style("stroke", "black")
         .style("stroke-opacity", 0)
         .style("stroke-width", d => Math.max(getEdgeThickness(workbook, colorOptimal, d), 5));
-      
+
       link
         .append("text")
         .attr("class", "weight")
@@ -444,7 +449,7 @@ export default function Graph() {
         .attr("width", NODE_MARGIN + d.textWidth + NODE_MARGIN);
     });
 
-     // For "Show With Mouse Over" - value is displayed where mouse is hovering over/near edge
+    // For "Show With Mouse Over" - value is displayed where mouse is hovering over/near edge
     if (isWeighted) {
       boundingBoxContainer
         .selectAll(".weight-floating")
@@ -680,32 +685,28 @@ export default function Graph() {
           return "translate(" + d.x + "," + d.y + ")";
         });
 
-      link
-        .selectAll("path")
-        .attr("d", d => {
-          const baseStrokeWidth = getEdgeThickness(workbook, colorOptimal, d);
-          d.strokeWidth = getEffectiveStrokeWidth({
-            baseStrokeWidth,
-            edge: d,
-            colorOptimal,
-            networkMode,
-          });
-
-          if (d.source === d.target) {
-            return createSelfLoop(d, width, height, colorOptimal);
-          }
-          return createPath(d, width, height, colorOptimal);
-        })
-      link
-        .selectAll("path.link-path")
-        .attr("marker-end", d => {
-          // Update marker-end during tick so repressors can switch between horizontal/vertical
-          return getEdgeMarkerId({
-            d,
-            colorOptimal,
-            networkMode,
-          });
+      link.selectAll("path").attr("d", d => {
+        const baseStrokeWidth = getEdgeThickness(workbook, colorOptimal, d);
+        d.strokeWidth = getEffectiveStrokeWidth({
+          baseStrokeWidth,
+          edge: d,
+          colorOptimal,
+          networkMode,
         });
+
+        if (d.source === d.target) {
+          return createSelfLoop(d, width, height, colorOptimal);
+        }
+        return createPath(d, width, height, colorOptimal);
+      });
+      link.selectAll("path.link-path").attr("marker-end", d => {
+        // Update marker-end during tick so repressors can switch between horizontal/vertical
+        return getEdgeMarkerId({
+          d,
+          colorOptimal,
+          networkMode,
+        });
+      });
 
       link
         .select("text")
@@ -733,13 +734,20 @@ export default function Graph() {
     zoomPercent,
   ]);
 
+  useEffect(() => {
+    if (!workbook || !svgRef.current) return;
+    d3.select(svgRef.current)
+      .selectAll("path.link-path")
+      .style("stroke-dasharray", d =>
+        getEdgeDashArray(workbook, d, grayThreshold, maxWeight, colorOptimal, showGrayEdgesDashed)
+      );
+  }, [showGrayEdgesDashed]);
+
   return (
     <div
       ref={containerRef}
-      className={
-        `grnsight-container ${isDragging ? "dragging" : "draggable"} 
-        ${edgeWeightVisibility === WEIGHTS_ALWAYS ? "weights-always": ""}`
-      }
+      className={`grnsight-container ${isDragging ? "dragging" : "draggable"} 
+        ${edgeWeightVisibility === WEIGHTS_ALWAYS ? "weights-always" : ""}`}
       style={width && height ? { width, height } : { ...VIEW_SIZE_DIMENSIONS[VIEW_SIZE_SMALL] }}
     >
       {loading && <div>Loading graph...</div>}
