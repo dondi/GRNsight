@@ -1,4 +1,4 @@
-import { useContext, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import {
   Box,
   Text,
@@ -22,6 +22,9 @@ import {
   WEIGHTS_ALWAYS,
   WEIGHTS_MOUSEOVER,
   WEIGHTS_HIDE,
+  MIN_EDGE_WEIGHT_NORMALIZATION,
+  MAX_EDGE_WEIGHT_NORMALIZATION,
+  ENTER_KEY,
 } from "../helpers/constants";
 import { getNetworkMode, uploadWorkbook } from "../services/api";
 import {
@@ -71,7 +74,17 @@ export default function Sidebar({}) {
     adaptive,
     setAdaptive,
     isWeighted,
+    applyEdgeWeightNormalization,
+    resetEdgeWeightNormalization,
   } = useContext(GrnStateContext);
+
+  const [normalizationDraft, setNormalizationDraft] = useState(edgeWeightNormalization);
+  useEffect(() => {
+    setNormalizationDraft(edgeWeightNormalization);
+  }, [edgeWeightNormalization]);
+
+  const commitNormalization = () =>
+    setNormalizationDraft(applyEdgeWeightNormalization(normalizationDraft));
 
   const edgeTextColor = isWeighted ? undefined : "disabled";
   const coloringControlsDisabled = !isWeighted || !colorOptimal;
@@ -354,12 +367,14 @@ export default function Sidebar({}) {
         <Box pad={{ right: "10px", left: "10px", bottom: "10px" }} gap="5px">
           <CheckBox
             checked={colorOptimal}
-            disabled = {!isWeighted}
+            disabled={!isWeighted}
             label={<Text color={edgeTextColor}>Enable Edge Coloring</Text>}
             onChange={event => setColorOptimal(event.target.checked)}
           />
           <Box>
-            <Text weight="bold" color={edgeTextColor}>Hide/Show Edge Weights</Text>
+            <Text weight="bold" color={edgeTextColor}>
+              Hide/Show Edge Weights
+            </Text>
             <RadioButtonGroup
               className="sidebar-radio-buttons"
               gap="0px"
@@ -370,24 +385,41 @@ export default function Sidebar({}) {
               ]}
               size="small"
               value={edgeWeightVisibility}
-              disabled = {!isWeighted}
+              disabled={!isWeighted}
               onChange={event => setEdgeWeightVisibility(event.target.value)}
             />
           </Box>
           <Box>
-            <Text weight="bold" color={coloringTextColor}>Edge Weight Normalization Factor (0.0001-1000):</Text>
-            <TextInput value={edgeWeightNormalization} disabled = {coloringControlsDisabled} />
+            <Text weight="bold" color={coloringTextColor}>
+              Edge Weight Normalization Factor ({MIN_EDGE_WEIGHT_NORMALIZATION}-
+              {MAX_EDGE_WEIGHT_NORMALIZATION}):
+            </Text>
+            <TextInput
+              value={normalizationDraft}
+              disabled={coloringControlsDisabled}
+              onChange={event => setNormalizationDraft(event.target.value)}
+              onKeyDown={event => {
+                if (event.key === ENTER_KEY) commitNormalization();
+              }}
+            />
           </Box>
           {/* TODO: need to center buttons and make the same size */}
           <Box className="panel-dropdown-container" direction="row" gap="5px">
-            <Button disabled = {coloringControlsDisabled}>
+            <Button disabled={coloringControlsDisabled} onClick={commitNormalization}>
               <Box pad={{ vertical: "6px", horizontal: "10px" }} direction="row" gap="4px">
-                <Text size="14px" color={coloringTextColor}>Set Factor</Text>
+                <Text size="14px" color={coloringTextColor}>
+                  Set Factor
+                </Text>
               </Box>
             </Button>
-            <Button disabled = {coloringControlsDisabled}>
+            <Button
+              disabled={coloringControlsDisabled}
+              onClick={() => setNormalizationDraft(resetEdgeWeightNormalization())}
+            >
               <Box pad={{ vertical: "6px", horizontal: "10px" }} direction="row" gap="4px">
-                <Text size="14px" color={coloringTextColor}>Reset Factor</Text>
+                <Text size="14px" color={coloringTextColor}>
+                  Reset Factor
+                </Text>
               </Box>
             </Button>
           </Box>
@@ -399,7 +431,7 @@ export default function Sidebar({}) {
             <RangeInput
               color="blue"
               value={grayThreshold * 100}
-              disabled = {coloringControlsDisabled}
+              disabled={coloringControlsDisabled}
               onChange={event => setGrayThreshold(event.target.value / 100)}
               min={0}
               max={100}
@@ -407,7 +439,7 @@ export default function Sidebar({}) {
           </Box>
           <CheckBox
             checked={showGrayEdgesDashed}
-            disabled = {coloringControlsDisabled}
+            disabled={coloringControlsDisabled}
             label={<Text color={coloringTextColor}>Show Gray Edges as Dashed</Text>}
             onChange={event => setShowGrayEdgesDashed(event.target.checked)}
           />

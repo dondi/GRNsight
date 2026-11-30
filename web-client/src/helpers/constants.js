@@ -70,6 +70,9 @@ export const WEIGHTS_MOUSEOVER = "Show With Mouse Over";
 export const WEIGHTS_ALWAYS = "Always Show Edge Weights";
 export const WEIGHTS_HIDE = "Never Show Edge Weights";
 
+export const MIN_EDGE_WEIGHT_NORMALIZATION = 0.0001;
+export const MAX_EDGE_WEIGHT_NORMALIZATION = 1000;
+
 // Zoom
 export const ZOOM_DISPLAY_MINIMUM = 25;
 export const ZOOM_MIN_DISPLAY = ZOOM_DISPLAY_MINIMUM;
@@ -87,6 +90,9 @@ export const ZOOM_SLIDER_MAX = 8;
 // or "none" for a solid line
 export const GRAY_EDGE_DASH_ARRAY = "6, 9";
 export const SOLID_EDGE_DASH_ARRAY = "none";
+
+// Keyboard (values of KeyboardEvent.key)
+export const ENTER_KEY = "Enter";
 
 // Supports non-linear zoom scale so that 100% in the middle of slider
 const createZoomScale = (domainMin, domainMax, rangeMin, rangeMax) =>
