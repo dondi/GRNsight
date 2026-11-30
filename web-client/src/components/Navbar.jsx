@@ -414,7 +414,7 @@ export default function Navbar({}) {
         dropContent={
           <div className="dropdown-menu" onClickCapture={handleDropContentClick}>
             <Box pad={{ horizontal: "20px", vertical: "3px" }}>
-              <Button disabled = {!isWeighted} onClick={() => setColorOptimal(!colorOptimal)}>
+              <Button disabled={!isWeighted} onClick={() => setColorOptimal(!colorOptimal)}>
                 <OptionalCheckmark desiredValue={true} currentValue={colorOptimal} />
                 <Text color={edgeTextColor}>Enable Edge Coloring Based on Weight Values</Text>
               </Button>
@@ -466,15 +466,20 @@ export default function Navbar({}) {
               </Text>{" "}
               <TextInput
                 value={normalizationDraft}
-                disabled = {coloringControlsDisabled}
+                disabled={coloringControlsDisabled}
                 onChange={event => setNormalizationDraft(event.target.value)}
                 onBlur={commitNormalization}
-                onKeyDown={event => { if (event.key === "Enter") commitNormalization(); }}
+                onKeyDown={event => {
+                  if (event.key === "Enter") commitNormalization();
+                }}
               />
             </Box>
             <Box pad={{ horizontal: "20px", vertical: "3px" }}>
-              <Button disabled = {coloringControlsDisabled} pad={{ horizontal: "20px", vertical: "3px" }}
-                onClick={() => setNormalizationDraft(resetEdgeWeightNormalization())}>
+              <Button
+                disabled={coloringControlsDisabled}
+                pad={{ horizontal: "20px", vertical: "3px" }}
+                onClick={() => setNormalizationDraft(resetEdgeWeightNormalization())}
+              >
                 <Text color={coloringTextColor}>Reset Edge Weight Normalization Factor</Text>
               </Button>
             </Box>
@@ -497,7 +502,11 @@ export default function Navbar({}) {
               />
             </Box>
             <Box pad={{ horizontal: "20px", vertical: "3px" }}>
-              <Button disabled = {coloringControlsDisabled} pad={{ horizontal: "20px", vertical: "3px" }} onClick={() => setShowGrayEdgesDashed(!showGrayEdgesDashed)} >
+              <Button
+                disabled={coloringControlsDisabled}
+                pad={{ horizontal: "20px", vertical: "3px" }}
+                onClick={() => setShowGrayEdgesDashed(!showGrayEdgesDashed)}
+              >
                 <OptionalCheckmark desiredValue={true} currentValue={showGrayEdgesDashed} />
                 <Text color={coloringTextColor}>Show Gray Edges as Dashed</Text>
               </Button>

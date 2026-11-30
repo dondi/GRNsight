@@ -387,24 +387,31 @@ export default function Sidebar({}) {
             />
           </Box>
           <Box>
-            <Text weight="bold" color={coloringTextColor}>Edge Weight Normalization Factor (0.0001-1000):</Text>
+            <Text weight="bold" color={coloringTextColor}>
+              Edge Weight Normalization Factor (0.0001-1000):
+            </Text>
             <TextInput
               value={normalizationDraft}
               disabled={coloringControlsDisabled}
               onChange={event => setNormalizationDraft(event.target.value)}
-              onKeyDown={event => { if (event.key === "Enter") commitNormalization(); }}
+              onKeyDown={event => {
+                if (event.key === "Enter") commitNormalization();
+              }}
             />
           </Box>
           {/* TODO: need to center buttons and make the same size */}
           <Box className="panel-dropdown-container" direction="row" gap="5px">
-            <Button disabled = {coloringControlsDisabled} onClick={commitNormalization}>
+            <Button disabled={coloringControlsDisabled} onClick={commitNormalization}>
               <Box pad={{ vertical: "6px", horizontal: "10px" }} direction="row" gap="4px">
                 <Text size="14px" color={coloringTextColor}>
                   Set Factor
                 </Text>
               </Box>
             </Button>
-            <Button disabled = {coloringControlsDisabled} onClick={() => setNormalizationDraft(resetEdgeWeightNormalization())}>
+            <Button
+              disabled={coloringControlsDisabled}
+              onClick={() => setNormalizationDraft(resetEdgeWeightNormalization())}
+            >
               <Box pad={{ vertical: "6px", horizontal: "10px" }} direction="row" gap="4px">
                 <Text size="14px" color={coloringTextColor}>
                   Reset Factor

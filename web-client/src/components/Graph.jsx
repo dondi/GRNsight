@@ -373,7 +373,12 @@ export default function Graph() {
         getEdgeDashArray(workbook, d, grayThreshold, maxWeight, colorOptimal, showGrayEdgesDashed)
       )
       .style("stroke-width", d => {
-        const baseStrokeWidth = getEdgeThickness(workbook, colorOptimal, d, edgeWeightNormalization);
+        const baseStrokeWidth = getEdgeThickness(
+          workbook,
+          colorOptimal,
+          d,
+          edgeWeightNormalization
+        );
         d.baseStrokeWidth = baseStrokeWidth;
         d.strokeWidth = getEffectiveStrokeWidth({
           baseStrokeWidth,
@@ -403,8 +408,10 @@ export default function Graph() {
         .style("fill", "none")
         .style("stroke", "black")
         .style("stroke-opacity", 0)
-        .style("stroke-width", d => Math.max(getEdgeThickness(workbook, colorOptimal, d, edgeWeightNormalization), 5));
-      
+        .style("stroke-width", d =>
+          Math.max(getEdgeThickness(workbook, colorOptimal, d, edgeWeightNormalization), 5)
+        );
+
       link
         .append("text")
         .attr("class", "weight")
@@ -693,32 +700,33 @@ export default function Graph() {
           return "translate(" + d.x + "," + d.y + ")";
         });
 
-      link
-        .selectAll("path")
-        .attr("d", d => {
-          const baseStrokeWidth = getEdgeThickness(workbook, colorOptimal, d, edgeWeightNormalization);
-          d.strokeWidth = getEffectiveStrokeWidth({
-            baseStrokeWidth,
-            edge: d,
-            colorOptimal,
-            networkMode,
-          });
-
-          if (d.source === d.target) {
-            return createSelfLoop(d, width, height, colorOptimal);
-          }
-          return createPath(d, width, height, colorOptimal);
-        })
-      link
-        .selectAll("path.link-path")
-        .attr("marker-end", d => {
-          // Update marker-end during tick so repressors can switch between horizontal/vertical
-          return getEdgeMarkerId({
-            d,
-            colorOptimal,
-            networkMode,
-          });
+      link.selectAll("path").attr("d", d => {
+        const baseStrokeWidth = getEdgeThickness(
+          workbook,
+          colorOptimal,
+          d,
+          edgeWeightNormalization
+        );
+        d.strokeWidth = getEffectiveStrokeWidth({
+          baseStrokeWidth,
+          edge: d,
+          colorOptimal,
+          networkMode,
         });
+
+        if (d.source === d.target) {
+          return createSelfLoop(d, width, height, colorOptimal);
+        }
+        return createPath(d, width, height, colorOptimal);
+      });
+      link.selectAll("path.link-path").attr("marker-end", d => {
+        // Update marker-end during tick so repressors can switch between horizontal/vertical
+        return getEdgeMarkerId({
+          d,
+          colorOptimal,
+          networkMode,
+        });
+      });
 
       link
         .select("text")

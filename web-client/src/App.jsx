@@ -6,7 +6,11 @@ import Graph from "./components/Graph";
 import Sidebar from "./components/Sidebar";
 import Header from "./components/Header";
 import { theme } from "./helpers/theme";
-import { ZOOM_DISPLAY_MIDDLE, MIN_EDGE_WEIGHT_NORMALIZATION, MAX_EDGE_WEIGHT_NORMALIZATION } from "./helpers/constants";
+import {
+  ZOOM_DISPLAY_MIDDLE,
+  MIN_EDGE_WEIGHT_NORMALIZATION,
+  MAX_EDGE_WEIGHT_NORMALIZATION,
+} from "./helpers/constants";
 import { initialViewportSize } from "./helpers/viewportHelpers";
 import "./App.css";
 
@@ -39,14 +43,14 @@ function App() {
   const [defaultEdgeWeightNormalization, setDefaultEdgeWeightNormalization] = useState("");
 
   const applyEdgeWeightNormalization = rawValue => {
-  const n = Number(rawValue);
-  const next =
-    String(rawValue).trim() === "" || Number.isNaN(n)
-      ? defaultEdgeWeightNormalization
-      : Math.min(MAX_EDGE_WEIGHT_NORMALIZATION, Math.max(MIN_EDGE_WEIGHT_NORMALIZATION, n));
-  setEdgeWeightNormalization(next);
-  return next;
-};
+    const n = Number(rawValue);
+    const next =
+      String(rawValue).trim() === "" || Number.isNaN(n)
+        ? defaultEdgeWeightNormalization
+        : Math.min(MAX_EDGE_WEIGHT_NORMALIZATION, Math.max(MIN_EDGE_WEIGHT_NORMALIZATION, n));
+    setEdgeWeightNormalization(next);
+    return next;
+  };
 
   const resetEdgeWeightNormalization = () => {
     setEdgeWeightNormalization(defaultEdgeWeightNormalization);
