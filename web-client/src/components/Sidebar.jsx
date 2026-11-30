@@ -22,6 +22,9 @@ import {
   WEIGHTS_ALWAYS,
   WEIGHTS_MOUSEOVER,
   WEIGHTS_HIDE,
+  MIN_EDGE_WEIGHT_NORMALIZATION,
+  MAX_EDGE_WEIGHT_NORMALIZATION,
+  ENTER_KEY,
 } from "../helpers/constants";
 import { getNetworkMode, uploadWorkbook } from "../services/api";
 import {
@@ -388,14 +391,15 @@ export default function Sidebar({}) {
           </Box>
           <Box>
             <Text weight="bold" color={coloringTextColor}>
-              Edge Weight Normalization Factor (0.0001-1000):
+              Edge Weight Normalization Factor ({MIN_EDGE_WEIGHT_NORMALIZATION}-
+              {MAX_EDGE_WEIGHT_NORMALIZATION}):
             </Text>
             <TextInput
               value={normalizationDraft}
               disabled={coloringControlsDisabled}
               onChange={event => setNormalizationDraft(event.target.value)}
               onKeyDown={event => {
-                if (event.key === "Enter") commitNormalization();
+                if (event.key === ENTER_KEY) commitNormalization();
               }}
             />
           </Box>

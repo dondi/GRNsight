@@ -85,6 +85,15 @@ export const ZOOM_MIN_SCALE = 0.25;
 export const ZOOM_MIDDLE_SCALE = 1;
 export const ZOOM_SLIDER_MIDDLE = 4;
 export const ZOOM_SLIDER_MAX = 8;
+
+// Stroke-dasharray values: a dash of 6px followed by a gap of 9px (as in GRNsight Classic),
+// or "none" for a solid line
+export const GRAY_EDGE_DASH_ARRAY = "6, 9";
+export const SOLID_EDGE_DASH_ARRAY = "none";
+
+// Keyboard (values of KeyboardEvent.key)
+export const ENTER_KEY = "Enter";
+
 // Supports non-linear zoom scale so that 100% in the middle of slider
 const createZoomScale = (domainMin, domainMax, rangeMin, rangeMax) =>
   d3.scaleLinear().domain([domainMin, domainMax]).range([rangeMin, rangeMax]).clamp(true);
