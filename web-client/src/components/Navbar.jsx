@@ -21,6 +21,9 @@ import {
   WEIGHTS_ALWAYS,
   WEIGHTS_MOUSEOVER,
   WEIGHTS_HIDE,
+  MIN_EDGE_WEIGHT_NORMALIZATION,
+  MAX_EDGE_WEIGHT_NORMALIZATION,
+  ENTER_KEY,
 } from "../helpers/constants";
 import { getNetworkMode, uploadWorkbook } from "../services/api";
 import {
@@ -86,6 +89,7 @@ export default function Navbar({}) {
   useEffect(() => {
     setNormalizationDraft(edgeWeightNormalization);
   }, [edgeWeightNormalization, openMenu]);
+  // openMenu used here because onBlur doesn't trigger when menu is closed through "Esc" key
 
   const commitNormalization = () =>
     setNormalizationDraft(applyEdgeWeightNormalization(normalizationDraft));
@@ -464,7 +468,8 @@ export default function Navbar({}) {
             <DottedLine />
             <Box margin={{ horizontal: "20px", vertical: "3px" }} direction="row">
               <Text color={coloringTextColor}>
-                Edge Weight Normalization Factor (0.0001 - 1000)
+                Edge Weight Normalization Factor ({MIN_EDGE_WEIGHT_NORMALIZATION}-
+                {MAX_EDGE_WEIGHT_NORMALIZATION})
               </Text>{" "}
               <TextInput
                 value={normalizationDraft}
@@ -472,7 +477,7 @@ export default function Navbar({}) {
                 onChange={event => setNormalizationDraft(event.target.value)}
                 onBlur={commitNormalization}
                 onKeyDown={event => {
-                  if (event.key === "Enter") commitNormalization();
+                  if (event.key === ENTER_KEY) commitNormalization();
                 }}
               />
             </Box>

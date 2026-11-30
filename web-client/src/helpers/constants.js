@@ -91,6 +91,9 @@ export const ZOOM_SLIDER_MAX = 8;
 export const GRAY_EDGE_DASH_ARRAY = "6, 9";
 export const SOLID_EDGE_DASH_ARRAY = "none";
 
+// Keyboard (values of KeyboardEvent.key)
+export const ENTER_KEY = "Enter";
+
 // Supports non-linear zoom scale so that 100% in the middle of slider
 const createZoomScale = (domainMin, domainMax, rangeMin, rangeMax) =>
   d3.scaleLinear().domain([domainMin, domainMax]).range([rangeMin, rangeMax]).clamp(true);
