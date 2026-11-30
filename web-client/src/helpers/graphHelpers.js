@@ -193,7 +193,6 @@ export function getEdgeThickness(workbook, colorOptimal, edge, normalizationFact
   const factor = Number(normalizationFactor);
   const domainMax = factor > 0 ? factor : getMaxAbsWeight(workbook);
 
-
   const scale = d3.scaleLinear().domain([0, domainMax]).range([2, 14]).clamp(true);
 
   return Math.floor(scale(Math.abs(edge.value)));
@@ -207,7 +206,14 @@ export function getEdgeColor(workbook, edge, grayThreshold, maxWeight, colorOpti
   return edge.value < 0 ? EDGE_BLUE : EDGE_RED;
 }
 
-export function getEdgeDashArray(workbook, edge, grayThreshold, maxWeight, colorOptimal, showGrayEdgesDashed) {
+export function getEdgeDashArray(
+  workbook,
+  edge,
+  grayThreshold,
+  maxWeight,
+  colorOptimal,
+  showGrayEdgesDashed
+) {
   if (!showGrayEdgesDashed || !colorOptimal || workbook.sheetType === "unweighted") return "none";
   return normalize(edge, maxWeight) <= grayThreshold ? "6, 9" : "none";
 }
