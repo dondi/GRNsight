@@ -44,7 +44,7 @@ export const generateNetwork = function () {
             for (let source in sources) {
                 result += `
                             <option value='${sources[source]}' ${
-                                source === sources[source] ? "'selected='true" : ""
+                                source === sources[source] ? "selected=\"true\"" : ""
                             }'>${sources[source]}</option>
                 `;
             }
@@ -452,7 +452,6 @@ containing "-", "_", and alpha-numeric characters only`);
                 const genes = sortedGenes.map(([key]) => key);
                 const displayGenes = sortedGenes.map(([_, value]) => value);
                 const source = grnState.customWorkbook.source;
-                // const strain = grnState.customWorkbook.strain;
                 const headers = {
                     type: "GenerateNetwork",
                     genes: genes.join(","),
