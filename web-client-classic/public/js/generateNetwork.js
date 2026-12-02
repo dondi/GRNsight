@@ -44,7 +44,7 @@ export const generateNetwork = function () {
             for (let source in sources) {
                 result += `
                             <option value='${sources[source]}' ${
-                                source === sources[source] ? "selected=\"true\"" : ""
+                                source === sources[source] ? 'selected="true"' : ""
                             }'>${sources[source]}</option>
                 `;
             }
