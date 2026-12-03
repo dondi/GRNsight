@@ -97,6 +97,7 @@ export default function Navbar({}) {
   const edgeTextColor = isWeighted ? undefined : "disabled";
   const coloringControlsDisabled = !isWeighted || !colorOptimal;
   const coloringTextColor = coloringControlsDisabled ? "disabled" : undefined;
+  const forceTextColor = lockForceParameters ? "disabled" : undefined;
 
   const isZoomControlDisabled =
     networkMode !== NETWORK_GRN_MODE_FULL && networkMode !== NETWORK_PPI_MODE_FULL;
@@ -311,7 +312,7 @@ export default function Navbar({}) {
               </Button>
             </Box>
             <DottedLine />
-            <Box pad={{ horizontal: "40px", vertical: "3px" }}>
+            <Box pad={{ horizontal: "20px", vertical: "3px" }}>
               <Button onClick={() => setLockForceParameters(!lockForceParameters)}>
                 {/* The literal `true` is set explicitly so the intent is clear: 
                 show the checkmark when currentValue is true. */}
@@ -320,12 +321,12 @@ export default function Navbar({}) {
               </Button>
             </Box>
             <Box pad={{ horizontal: "40px", vertical: "3px" }}>
-              <Button>
+              <Button disabled={lockForceParameters}>
                 <Text>Reset Force Graph Parameters</Text>
               </Button>
             </Box>
             <Box pad={{ horizontal: "40px", vertical: "3px" }}>
-              <Button>
+              <Button disabled={lockForceParameters}>
                 <Text>Undo Reset</Text>
               </Button>
             </Box>
@@ -335,12 +336,17 @@ export default function Navbar({}) {
               <Text>Link Distance (1 - 1000)</Text>{" "}
               <TextInput
                 value={linkDistance}
+                disabled={lockForceParameters}
                 onChange={event => setLinkDistance(event.target.value)}
               />
             </Box>
             <Box margin={{ horizontal: "40px", vertical: "3px" }} direction="row">
               <Text>Charge (-2000 - 0)</Text>{" "}
-              <TextInput value={charge} onChange={event => setCharge(event.target.value)} />
+              <TextInput
+                value={charge}
+                disabled={lockForceParameters}
+                onChange={event => setCharge(event.target.value)}
+              />
             </Box>
           </div>
         }
