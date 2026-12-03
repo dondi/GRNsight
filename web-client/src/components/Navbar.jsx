@@ -313,7 +313,9 @@ export default function Navbar({}) {
             <DottedLine />
             <Box pad={{ horizontal: "40px", vertical: "3px" }}>
               <Button onClick={() => setLockForceParameters(!lockForceParameters)}>
-                {lockForceParameters && <Checkmark />}
+                {/* The literal `true` is set explicitly so the intent is clear: 
+                show the checkmark when currentValue is true. */}
+                <OptionalCheckmark desiredValue={true} currentValue={lockForceParameters} />
                 <Text>Lock Force Graph Parameters</Text>
               </Button>
             </Box>
