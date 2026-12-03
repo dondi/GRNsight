@@ -73,6 +73,10 @@ export const WEIGHTS_HIDE = "Never Show Edge Weights";
 export const MIN_EDGE_WEIGHT_NORMALIZATION = 0.0001;
 export const MAX_EDGE_WEIGHT_NORMALIZATION = 1000;
 
+// Layout
+export const LINK_DIST_DEFAULT_VALUE = 500;
+export const CHARGE_DEFAULT_VALUE = -50;
+
 // Zoom
 export const ZOOM_DISPLAY_MINIMUM = 25;
 export const ZOOM_MIN_DISPLAY = ZOOM_DISPLAY_MINIMUM;
