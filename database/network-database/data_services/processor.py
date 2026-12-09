@@ -82,6 +82,7 @@ class GeneRegulatoryNetworkProcessor(Processor):
                 "target_gene_id": row['targetSystematicName'],
                 "taxon_id":  self.taxon_id,
                 "annotation_type": row['annotationType'],
+                "strain": row['strain'],
                 "time_stamp": self.formatted_time_stamp,
                 "source": self.source 
             })

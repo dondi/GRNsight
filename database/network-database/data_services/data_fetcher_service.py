@@ -65,7 +65,7 @@ class GeneRegulatoryNetworkFetcherService(DataFetcherService):
         )
 
         query.add_sort_order("Gene.secondaryIdentifier", "ASC")
-        query.add_constraint("regulatoryRegions.strainBackground", "=", "S288c", code="A")
+        # query.add_constraint("regulatoryRegions.strainBackground", "=", "S288c", code="A")
         
         rows_data = []
         networks = set()
@@ -82,6 +82,7 @@ class GeneRegulatoryNetworkFetcherService(DataFetcherService):
                 "regulatorSystematicName": row["regulatoryRegions.regulator.secondaryIdentifier"],
                 "targetStandardName": row["symbol"],
                 "targetSystematicName": row["secondaryIdentifier"],
+                "strain": row["regulatoryRegions.strainBackground"],
                 "annotationType": row["regulatoryRegions.annotationType"]
             })  
                 
