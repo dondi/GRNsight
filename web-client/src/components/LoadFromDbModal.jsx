@@ -50,6 +50,8 @@ export default function LoadFromDbModal({ margin }) {
     ? [allAnnotationTypeOptions]
     : selectedAnnotationType;
 
+  const MIN_ITEM = 1;
+
   const sourceOptions = useMemo(() => {
     if (customWorkbook.type === NETWORK_PPI_MODE_SHORT) {
       return Object.keys(customWorkbook.sources.proteinProteinInteractions ?? {});
@@ -403,8 +405,8 @@ export default function LoadFromDbModal({ margin }) {
                         disabled={sourceOptions.length === 0}
                         onChange={({ option }) => {
                           setErrorMessage("");
-                          setSelectedStrain([]);
-                          setSelectedAnnotationType([]);
+                          setSelectedStrain(strainOptions);
+                          setSelectedAnnotationType(annotationTypeOptions);
                           setCustomWorkbook(prev => ({
                             ...prev,
                             source: option,
@@ -427,18 +429,20 @@ export default function LoadFromDbModal({ margin }) {
                         options={[allStrainsOption, ...strainOptions]}
                         value={choosenStrains}
                         onChange={({ option, value = [] }) => {
-                          if (option === allStrainsOption) {
-                            setStrainType(value.includes(allStrainsOption) ? strainOptions : []);
-                            return;
+                          if (value.length >= MIN_ITEM) {
+                            if (option === allStrainsOption) {
+                              setStrainType(value.includes(allStrainsOption) ? strainOptions : []);
+                              return;
+                            }
+                            const clickedStrain = allStrainsSelected
+                              ? [option]
+                              : value.filter(strain => strain !== allStrainsOption);
+                            setStrainType(
+                              clickedStrain.length === strainOptions.length
+                                ? strainOptions
+                                : clickedStrain
+                            );
                           }
-                          const clickedStrain = allStrainsSelected
-                            ? [option]
-                            : value.filter(strain => strain !== allStrainsOption);
-                          setStrainType(
-                            clickedStrain.length === strainOptions.length
-                              ? strainOptions
-                              : clickedStrain
-                          );
                         }}
                         messages={{ multiple: "Multiple items selected" }}
                         size="14px"
@@ -457,22 +461,26 @@ export default function LoadFromDbModal({ margin }) {
                         options={[allAnnotationTypeOptions, ...annotationTypeOptions]}
                         value={choosenAnnotationType}
                         onChange={({ option, value = [] }) => {
-                          if (option === allAnnotationTypeOptions) {
-                            setSelectedAnnotationType(
-                              value.includes(allAnnotationTypeOptions) ? annotationTypeOptions : []
-                            );
-                            return;
-                          }
-                          const clickedAnnotationType = allAnnotationTypeSelected
-                            ? [option]
-                            : value.filter(
-                                annotationType => annotationType !== allAnnotationTypeOptions
+                          if (value.length >= MIN_ITEM) {
+                            if (option === allAnnotationTypeOptions) {
+                              setSelectedAnnotationType(
+                                value.includes(allAnnotationTypeOptions)
+                                  ? annotationTypeOptions
+                                  : []
                               );
-                          setSelectedAnnotationType(
-                            clickedAnnotationType.length === annotationTypeOptions.length
-                              ? annotationTypeOptions
-                              : clickedAnnotationType
-                          );
+                              return;
+                            }
+                            const clickedAnnotationType = allAnnotationTypeSelected
+                              ? [option]
+                              : value.filter(
+                                  annotationType => annotationType !== allAnnotationTypeOptions
+                                );
+                            setSelectedAnnotationType(
+                              clickedAnnotationType.length === annotationTypeOptions.length
+                                ? annotationTypeOptions
+                                : clickedAnnotationType
+                            );
+                          }
                         }}
                       />
                     </Box>
