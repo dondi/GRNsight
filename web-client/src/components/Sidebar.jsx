@@ -89,6 +89,7 @@ export default function Sidebar({}) {
   const edgeTextColor = isWeighted ? undefined : "disabled";
   const coloringControlsDisabled = !isWeighted || !colorOptimal;
   const coloringTextColor = coloringControlsDisabled ? "disabled" : undefined;
+  const forceTextColor = lockForceParameters ? "disabled" : undefined;
 
   const [uploadError, setUploadError] = useState("");
   const [isUploading, setIsUploading] = useState(false);
@@ -259,6 +260,7 @@ export default function Sidebar({}) {
               <RangeInput
                 color="blue"
                 value={linkDistance}
+                disabled={lockForceParameters}
                 onChange={event => setLinkDistance(event.target.value)}
                 min={1}
                 max={1000}
@@ -271,6 +273,7 @@ export default function Sidebar({}) {
               <RangeInput
                 color="blue"
                 value={charge}
+                disabled={lockForceParameters}
                 onChange={event => setCharge(event.target.value)}
                 min={-2000}
                 max={0}
@@ -283,12 +286,12 @@ export default function Sidebar({}) {
             onChange={event => setLockForceParameters(event.target.checked)}
           />
           <Box className="panel-dropdown-container" gap="5px" margin={{ top: "10px" }}>
-            <Button>
+            <Button disabled={lockForceParameters}>
               <Box pad={{ vertical: "6px", horizontal: "10px" }} alignContent="center">
                 <Text size="14px">Reset Force Parameters</Text>
               </Box>
             </Button>
-            <Button>
+            <Button disabled={lockForceParameters}>
               <Box pad={{ vertical: "6px", horizontal: "10px" }} alignContent="center">
                 <Text size="14px">Undo Reset</Text>
               </Box>
