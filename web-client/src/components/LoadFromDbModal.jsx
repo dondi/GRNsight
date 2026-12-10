@@ -442,8 +442,8 @@ export default function LoadFromDbModal({ margin }) {
                                 ? strainOptions
                                 : clickedStrain
                             );
-                          }}
-                        }
+                          }
+                        }}
                         messages={{ multiple: "Multiple items selected" }}
                         size="14px"
                       />
@@ -461,10 +461,12 @@ export default function LoadFromDbModal({ margin }) {
                         options={[allAnnotationTypeOptions, ...annotationTypeOptions]}
                         value={choosenAnnotationType}
                         onChange={({ option, value = [] }) => {
-                          if (value.length >= MIN_ITEM){
+                          if (value.length >= MIN_ITEM) {
                             if (option === allAnnotationTypeOptions) {
                               setSelectedAnnotationType(
-                                value.includes(allAnnotationTypeOptions) ? annotationTypeOptions : []
+                                value.includes(allAnnotationTypeOptions)
+                                  ? annotationTypeOptions
+                                  : []
                               );
                               return;
                             }
@@ -478,7 +480,8 @@ export default function LoadFromDbModal({ margin }) {
                                 ? annotationTypeOptions
                                 : clickedAnnotationType
                             );
-                          }}}
+                          }
+                        }}
                       />
                     </Box>
                   </Box>
