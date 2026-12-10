@@ -24,6 +24,7 @@ import {
   SELF_REFERRING_Y_OFFSET,
   WEIGHTS_ALWAYS,
   WEIGHTS_MOUSEOVER,
+  GRID_LAYOUT,
 } from "../helpers/constants";
 import {
   getNodeWidth,
@@ -49,6 +50,7 @@ import {
   getBottomYBoundaryMargin,
 } from "../helpers/restrictGraphToViewportHelpers";
 import "../App.css";
+import { pinNodesToGrid, releaseNodePins } from "../helpers/layoutHelpers";
 
 export default function Graph() {
   const svgRef = useRef(null);
@@ -100,6 +102,8 @@ export default function Graph() {
     edgeWeightNormalization,
     setEdgeWeightNormalization,
     setDefaultEdgeWeightNormalization,
+    graphLayout,
+    layoutRevision,
   } = useContext(GrnStateContext);
 
   const weightVisibilityRef = useRef(edgeWeightVisibility);
@@ -464,6 +468,10 @@ export default function Graph() {
         .attr("width", NODE_MARGIN + d.textWidth + NODE_MARGIN);
     });
 
+    if (graphLayout === GRID_LAYOUT) {
+      pinNodesToGrid(workbook.genes, width, height);
+    }
+
     // For "Show With Mouse Over" - value is displayed where mouse is hovering over/near edge
     if (isWeighted) {
       boundingBoxContainer
@@ -754,6 +762,19 @@ export default function Graph() {
     zoomPercent,
     edgeWeightNormalization,
   ]);
+
+  useEffect(() => {
+    const simulation = simulationRef.current;
+    if (!workbook || !simulation) return;
+
+    if (graphLayout == GRID_LAYOUT) {
+      pinNodesToGrid(simulation.nodes(), width, height);
+    } else {
+      releaseNodePins(simulation.nodes());
+    }
+    // DOM only updates in tick handler, so need to wake up simulation
+    simulation.alpha(1).restart();
+  }, [graphLayout, layoutRevision]);
 
   useEffect(() => {
     if (!workbook || !svgRef.current) return;
