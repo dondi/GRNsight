@@ -12,6 +12,8 @@ import {
   MAX_EDGE_WEIGHT_NORMALIZATION,
   LINK_DIST_DEFAULT_VALUE,
   CHARGE_DEFAULT_VALUE,
+  FORCE_GRAPH,
+  GRID_LAYOUT,
 } from "./helpers/constants";
 import { initialViewportSize } from "./helpers/viewportHelpers";
 import "./App.css";
@@ -44,6 +46,14 @@ function App() {
   const isWeighted = sheetType === "weighted";
   const [edgeWeightNormalization, setEdgeWeightNormalization] = useState("");
   const [defaultEdgeWeightNormalization, setDefaultEdgeWeightNormalization] = useState("");
+  const [graphLayout, setGraphLayout] = useState(FORCE_GRAPH);
+  const forceControlsDisabled = lockForceParameters || graphLayout === GRID_LAYOUT;
+  const [layoutRevision, setLayoutRevision] = useState(0);
+
+  const updateGraphLayout = layout => {
+    setGraphLayout(layout);
+    setLayoutRevision(prev => prev + 1);
+  };
 
   const resetForceParameters = () => {
     if (
@@ -136,6 +146,11 @@ function App() {
     undoForceParametersReset,
     updateLockForceParameters,
     canUndoForceParametersReset: forceParameterBackup !== null,
+    graphLayout,
+    setGraphLayout,
+    forceControlsDisabled,
+    layoutRevision,
+    updateGraphLayout,
   };
 
   useEffect(() => {

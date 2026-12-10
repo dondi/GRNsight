@@ -24,6 +24,8 @@ import {
   MIN_EDGE_WEIGHT_NORMALIZATION,
   MAX_EDGE_WEIGHT_NORMALIZATION,
   ENTER_KEY,
+  FORCE_GRAPH,
+  GRID_LAYOUT,
 } from "../helpers/constants";
 import { getNetworkMode, uploadWorkbook } from "../services/api";
 import {
@@ -86,6 +88,8 @@ export default function Navbar({}) {
     resetForceParameters,
     undoForceParametersReset,
     canUndoForceParametersReset,
+    forceControlsDisabled,
+    updateGraphLayout,
   } = useContext(GrnStateContext);
 
   const [normalizationDraft, setNormalizationDraft] = useState(edgeWeightNormalization);
@@ -100,9 +104,9 @@ export default function Navbar({}) {
   const edgeTextColor = isWeighted ? undefined : "disabled";
   const coloringControlsDisabled = !isWeighted || !colorOptimal;
   const coloringTextColor = coloringControlsDisabled ? "disabled" : undefined;
-  const forceTextColor = lockForceParameters ? "disabled" : undefined;
+  const forceTextColor = forceControlsDisabled ? "disabled" : undefined;
 
-  const undoDisabled = lockForceParameters || !canUndoForceParametersReset;
+  const undoDisabled = forceControlsDisabled || !canUndoForceParametersReset;
   const undoTextColor = undoDisabled ? "disabled" : undefined;
 
   const isZoomControlDisabled =
@@ -308,12 +312,12 @@ export default function Navbar({}) {
               <Text>Graph Options</Text>
             </Box>
             <Box pad={{ horizontal: "40px", vertical: "3px" }}>
-              <Button>
+              <Button onClick={() => updateGraphLayout(FORCE_GRAPH)}>
                 <Text>Force Graph</Text>
               </Button>
             </Box>
             <Box pad={{ horizontal: "40px", vertical: "3px" }}>
-              <Button>
+              <Button onClick={() => updateGraphLayout(GRID_LAYOUT)}>
                 <Text>Grid Layout</Text>
               </Button>
             </Box>
@@ -327,7 +331,7 @@ export default function Navbar({}) {
               </Button>
             </Box>
             <Box pad={{ horizontal: "40px", vertical: "3px" }}>
-              <Button disabled={lockForceParameters} onClick={resetForceParameters}>
+              <Button disabled={forceControlsDisabled} onClick={resetForceParameters}>
                 <Text color={forceTextColor}>Reset Force Graph Parameters</Text>
               </Button>
             </Box>
@@ -342,7 +346,7 @@ export default function Navbar({}) {
               <Text>Link Distance (1 - 1000)</Text>{" "}
               <TextInput
                 value={linkDistance}
-                disabled={lockForceParameters}
+                disabled={forceControlsDisabled}
                 onChange={event => setLinkDistance(event.target.value)}
               />
             </Box>
@@ -350,7 +354,7 @@ export default function Navbar({}) {
               <Text>Charge (-2000 - 0)</Text>{" "}
               <TextInput
                 value={charge}
-                disabled={lockForceParameters}
+                disabled={forceControlsDisabled}
                 onChange={event => setCharge(event.target.value)}
               />
             </Box>
