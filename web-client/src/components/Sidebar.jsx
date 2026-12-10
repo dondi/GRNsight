@@ -354,12 +354,14 @@ export default function Sidebar({}) {
         <Box pad={{ right: "10px", left: "10px", bottom: "10px" }} gap="5px">
           <CheckBox
             checked={colorOptimal}
-            disabled = {!isWeighted}
+            disabled={!isWeighted}
             label={<Text color={edgeTextColor}>Enable Edge Coloring</Text>}
             onChange={event => setColorOptimal(event.target.checked)}
           />
           <Box>
-            <Text weight="bold" color={edgeTextColor}>Hide/Show Edge Weights</Text>
+            <Text weight="bold" color={edgeTextColor}>
+              Hide/Show Edge Weights
+            </Text>
             <RadioButtonGroup
               className="sidebar-radio-buttons"
               gap="0px"
@@ -370,24 +372,30 @@ export default function Sidebar({}) {
               ]}
               size="small"
               value={edgeWeightVisibility}
-              disabled = {!isWeighted}
+              disabled={!isWeighted}
               onChange={event => setEdgeWeightVisibility(event.target.value)}
             />
           </Box>
           <Box>
-            <Text weight="bold" color={coloringTextColor}>Edge Weight Normalization Factor (0.0001-1000):</Text>
-            <TextInput value={edgeWeightNormalization} disabled = {coloringControlsDisabled} />
+            <Text weight="bold" color={coloringTextColor}>
+              Edge Weight Normalization Factor (0.0001-1000):
+            </Text>
+            <TextInput value={edgeWeightNormalization} disabled={coloringControlsDisabled} />
           </Box>
           {/* TODO: need to center buttons and make the same size */}
           <Box className="panel-dropdown-container" direction="row" gap="5px">
-            <Button disabled = {coloringControlsDisabled}>
+            <Button disabled={coloringControlsDisabled}>
               <Box pad={{ vertical: "6px", horizontal: "10px" }} direction="row" gap="4px">
-                <Text size="14px" color={coloringTextColor}>Set Factor</Text>
+                <Text size="14px" color={coloringTextColor}>
+                  Set Factor
+                </Text>
               </Box>
             </Button>
-            <Button disabled = {coloringControlsDisabled}>
+            <Button disabled={coloringControlsDisabled}>
               <Box pad={{ vertical: "6px", horizontal: "10px" }} direction="row" gap="4px">
-                <Text size="14px" color={coloringTextColor}>Reset Factor</Text>
+                <Text size="14px" color={coloringTextColor}>
+                  Reset Factor
+                </Text>
               </Box>
             </Button>
           </Box>
@@ -399,7 +407,7 @@ export default function Sidebar({}) {
             <RangeInput
               color="blue"
               value={grayThreshold * 100}
-              disabled = {coloringControlsDisabled}
+              disabled={coloringControlsDisabled}
               onChange={event => setGrayThreshold(event.target.value / 100)}
               min={0}
               max={100}
@@ -407,7 +415,7 @@ export default function Sidebar({}) {
           </Box>
           <CheckBox
             checked={showGrayEdgesDashed}
-            disabled = {coloringControlsDisabled}
+            disabled={coloringControlsDisabled}
             label={<Text color={coloringTextColor}>Show Gray Edges as Dashed</Text>}
             onChange={event => setShowGrayEdgesDashed(event.target.checked)}
           />
