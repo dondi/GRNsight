@@ -58,15 +58,32 @@ let getUniProtInfo = async function (query) {
             taxId: taxon,
         }),
     });
-    const jobStatus = await job.json();
+
     if (!job.ok) {
-        setTimeout(() => getUniProtInfo(query), 1000);
+        throw new Error(`Job submission failed: ${job.status}`);
     }
-    const result = await fetch(`${serviceRoot}/uniprot/idmapping/status/${jobStatus.jobId}`, {
-        method: "GET",
-    });
-    const data = await result.json();
-    return data.results[0].to;
+    const jobStatus = await job.json();
+
+    for (let attempt = 0; attempt < 20; attempt++) {
+        const result = await fetch(`${serviceRoot}/uniprot/idmapping/status/${jobStatus.jobId}`);
+        if (!result.ok) {
+            throw new Error(`Status check failed: ${result.status}`);
+        }
+        const data = await result.json();
+
+        if (data.jobStatus === "RUNNING" || data.jobStatus === "NEW") {
+            await new Promise(resolve => setTimeout(resolve, 3000));
+            continue;
+        }
+
+        if (data.results && data.results.length > 0) {
+            return data.results[0].to;
+        }
+
+        throw new Error("Job finished but returned no results");
+    }
+
+    throw new Error("Timed out waiting for UniProt job to finish");
 };
 
 let getNCBIInfo = function (query) {
