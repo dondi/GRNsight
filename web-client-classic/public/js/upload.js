@@ -267,7 +267,7 @@ export const upload = function () {
                             finalExportSheets.expression[sheet].timePoints
                         )
                     ) {
-                        // if the resulting query doesn't contains both the timePoint data and
+                        // if the resulting query doesn't contain both the timePoint data and
                         // the gene data then don't export it. If not don't :)
                         finalExportSheets.expression[sheet] = null;
                     }

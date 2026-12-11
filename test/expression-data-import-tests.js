@@ -175,6 +175,26 @@ describe("expression-data-import-tests", function () {
         });
     });
 
+    describe("no warnings with missing expression value", function () {
+        it("should return no warnings with expression sheet", function () {
+            test.noExpressionWarnings(
+                "test-files/expression-data-test-sheets/missing-one-expression-value.xlsx"
+            );
+        });
+
+        it("should return no warnings with optimized expression sheet", function () {
+            test.noExpressionWarnings(
+                "test-files/expression-data-test-sheets/missing-one-optimized-expression-value.xlsx"
+            );
+        });
+
+        it("should return no warnings with sigma sheet", function () {
+            test.noExpressionWarnings(
+                "test-files/expression-data-test-sheets/missing-one-sigmas-value.xlsx"
+            );
+        });
+    });
+
     describe("missing-one-value", function () {
         it("GRNsight correctly handles this for node coloring and will export the worksheet with the correct missing value.", function () {
             test.noWarnings(
