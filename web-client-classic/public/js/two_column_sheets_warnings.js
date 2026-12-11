@@ -91,8 +91,7 @@ export const buildPreFetchTwoColumnWarnings = ({
         if (sheetName.includes("optimized")) {
             continue;
         }
-
-        if (source === "userInput") {
+        if (sheetData === "" && source === "userInput") {
             const warning = buildMissingOrEmptyWarning({
                 sheetName,
                 isMissing,

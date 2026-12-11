@@ -352,6 +352,13 @@ var noWarnings = function (input) {
     assert.equal(workbook.warnings.length, 0);
 };
 
+var noExpressionWarnings = function (input) {
+    var sheet = xlsx.parse(input);
+    var workbook = parseNetworkSheet(sheet);
+
+    assert.equal(workbook.warnings.length, 0);
+};
+
 const noWarningsForAdditionalSheet = function (input, sheetName) {
     const sheet = xlsx.parse(input);
     const networks = parseNetworkSheet(sheet);
@@ -989,6 +996,7 @@ exports.missingGeneNameWarning = missingGeneNameWarning;
 exports.geneMismatchWarning = geneMismatchWarning;
 exports.checkForGene = checkForGene;
 exports.noWarnings = noWarnings;
+exports.noExpressionWarnings = noExpressionWarnings;
 exports.missingSourceWarning = missingSourceWarning;
 exports.missingTargetWarning = missingTargetWarning;
 exports.randomDataWarning = randomDataWarning;
