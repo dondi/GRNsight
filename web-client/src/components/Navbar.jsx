@@ -2,7 +2,7 @@ import { useContext, useEffect, useState } from "react";
 import { Nav, DropButton, Box, Text, Button, TextInput } from "grommet";
 import { Refresh, Checkmark, FolderOpen, CaretRightFill, Image } from "grommet-icons";
 import { GrnStateContext } from "../App";
-import { exportSVG } from "../helpers/exportHelpers";
+import { exportSVG, exportPNG } from "../helpers/exportHelpers";
 import {
   DEMO_TYPES,
   NETWORK_GRN_MODE_FULL,
@@ -218,6 +218,22 @@ export default function Navbar({}) {
       setOpenMenu(null);
     } catch (error) {
       console.error("SVG export failed:", error);
+    }
+  };
+
+  const handleExportPNG = async () => {
+    const svgElement = document.getElementById("exportContainer");
+
+    if (!svgElement || !svgElement.querySelector(".node")) {
+      console.error("Cannot export PNG: no graph is currently rendered.");
+      return;
+    }
+
+    try {
+      await exportPNG(svgElement);
+      setOpenMenu(null);
+    } catch (error) {
+      console.error("PNG export failed:", error);
     }
   };
 
@@ -654,7 +670,7 @@ export default function Navbar({}) {
                     <Text>SVG</Text>
                   </Button>
 
-                  <Button disabled pad={{ horizontal: "15px", vertical: "8px" }}>
+                  <Button pad={{ horizontal: "15px", vertical: "8px" }} onClick={handleExportPNG}>
                     <Text>PNG</Text>
                   </Button>
 
