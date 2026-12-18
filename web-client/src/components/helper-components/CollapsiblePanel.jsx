@@ -2,11 +2,7 @@ import { useState } from "react";
 import { Box, Button, Text } from "grommet";
 import { FormDown, FormNext } from "grommet-icons";
 
-export default function CollapsiblePanel({
-  title,
-  children,
-  defaultOpen = true,
-}) {
+export default function CollapsiblePanel({ title, children, defaultOpen = true }) {
   const [isOpen, setIsOpen] = useState(defaultOpen);
 
   return (
@@ -17,12 +13,7 @@ export default function CollapsiblePanel({
         aria-expanded={isOpen}
         aria-label={`${isOpen ? "Collapse" : "Expand"} ${title}`}
       >
-        <Box
-          direction="row"
-          align="center"
-          justify="between"
-          margin="10px"
-        >
+        <Box direction="row" align="center" justify="between" margin="10px">
           <Text size="18px" weight="bold">
             {title}
           </Text>
