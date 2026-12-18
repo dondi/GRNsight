@@ -12,6 +12,7 @@ import {
 } from "grommet";
 import { Refresh, FolderOpen } from "grommet-icons";
 import { GrnStateContext } from "../App";
+import CollapsiblePanel from "./helper-components/CollapsiblePanel";
 import {
   DEMO_TYPES,
   NETWORK_GRN_MODE_SHORT,
@@ -152,12 +153,7 @@ export default function Sidebar({}) {
   return (
     <Box id="sidebar">
       {/* Network */}
-      <Box plain className="panel" margin={{ top: "5px" }}>
-        <Box margin="10px">
-          <Text size="18px" weight="bold">
-            Network
-          </Text>
-        </Box>
+      <CollapsiblePanel title="Network">
         <Box pad={{ right: "10px", left: "10px", bottom: "10px" }}>
           <Box className="panel-dropdown-container">
             <Text weight="bold" size="small">
@@ -240,15 +236,10 @@ export default function Sidebar({}) {
             </Text>
           </Box>
         </Box>
-      </Box>
+      </CollapsiblePanel>
 
       {/* Layout */}
-      <Box className="panel" margin={{ top: "5px" }}>
-        <Box margin="10px">
-          <Text size="18px" weight="bold">
-            Layout
-          </Text>
-        </Box>
+      <CollapsiblePanel title="Layout">
         <Box pad={{ right: "10px", left: "10px", bottom: "10px" }}>
           <Box className="panel-dropdown-container" direction="row" gap="5px">
             <Button onClick={() => updateGraphLayout(FORCE_GRAPH)}>
@@ -312,15 +303,10 @@ export default function Sidebar({}) {
             </Button>
           </Box>
         </Box>
-      </Box>
+      </CollapsiblePanel>
 
       {/* Node */}
-      <Box className="panel" margin={{ top: "5px" }}>
-        <Box margin="10px">
-          <Text size="18px" weight="bold">
-            Node
-          </Text>
-        </Box>
+      <CollapsiblePanel title="Node">
         <Box pad={{ right: "10px", left: "10px", bottom: "10px" }} gap="5px">
           <CheckBox
             checked={enableNodeColoring}
@@ -373,14 +359,9 @@ export default function Sidebar({}) {
             </Button>
           </Box>
         </Box>
-      </Box>
+      </CollapsiblePanel>
       {/* Edge */}
-      <Box className="panel" margin={{ top: "5px" }}>
-        <Box margin="10px">
-          <Text size="18px" weight="bold" color={edgeTextColor}>
-            Edge
-          </Text>
-        </Box>
+      <CollapsiblePanel title="Edge">
         <Box pad={{ right: "10px", left: "10px", bottom: "10px" }} gap="5px">
           <CheckBox
             checked={colorOptimal}
@@ -461,14 +442,9 @@ export default function Sidebar({}) {
             onChange={event => setShowGrayEdgesDashed(event.target.checked)}
           />
         </Box>
-      </Box>
+      </CollapsiblePanel>
       {/* View */}
-      <Box className="panel" margin={{ top: "5px" }}>
-        <Box margin="10px">
-          <Text size="18px" weight="bold">
-            View
-          </Text>
-        </Box>
+      <CollapsiblePanel title="View">
         <Box margin="10px">
           <Text size="13px" weight="bold">
             Size
@@ -489,7 +465,7 @@ export default function Sidebar({}) {
             onChange={event => setAdaptive(!event.target.checked)}
           />
         </Box>
-      </Box>
+      </CollapsiblePanel>
     </Box>
   );
 }
