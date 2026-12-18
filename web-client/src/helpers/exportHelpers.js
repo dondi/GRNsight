@@ -110,7 +110,7 @@ export const printGraph = svgElement => {
         <title>GRNsight Network</title>
         <style>
           @page {
-            size: landscape;
+            size: auto;
             margin: 10mm;
           }
 
@@ -123,6 +123,9 @@ export const printGraph = svgElement => {
             display: block;
             width: 100%;
             height: auto;
+            max-width: 100%;
+            max-height: 95vh;
+            object-fit: contain;
           }
         </style>
       </head>
