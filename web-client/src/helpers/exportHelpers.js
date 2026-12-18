@@ -84,3 +84,57 @@ export const exportPDF = async svgElement => {
   pdf.addImage(imageData, "PNG", 0, 0, width, height);
   pdf.save("grnsight-network.pdf");
 };
+
+export const printGraph = svgElement => {
+  if (!svgElement) {
+    throw new Error("SVG element not found.");
+  }
+
+  const printWindow = window.open("", "_blank");
+
+  if (!printWindow) {
+    throw new Error("Print window was blocked. Please allow pop-ups.");
+  }
+
+  const svgClone = svgElement.cloneNode(true);
+
+  svgClone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+  svgClone.style.maxWidth = "100%";
+  svgClone.style.height = "auto";
+
+  printWindow.document.open();
+  printWindow.document.write(`
+    <!DOCTYPE html>
+    <html>
+      <head>
+        <title>GRNsight Network</title>
+        <style>
+          @page {
+            size: landscape;
+            margin: 10mm;
+          }
+
+          body {
+            margin: 0;
+            padding: 0;
+          }
+
+          svg {
+            display: block;
+            width: 100%;
+            height: auto;
+          }
+        </style>
+      </head>
+      <body>
+        ${svgClone.outerHTML}
+      </body>
+    </html>
+  `);
+  printWindow.document.close();
+
+  printWindow.addEventListener("load", () => {
+    printWindow.focus();
+    printWindow.print();
+  });
+};

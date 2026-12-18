@@ -1,6 +1,6 @@
 import { Button, Text } from "grommet";
 
-export default function DropdownMenuButton({ text, onClick, href, target, rel }) {
+export default function DropdownMenuButton({ text, onClick, href, target, rel, disabled = false }) {
   if (href) {
     return (
       <a
@@ -17,7 +17,7 @@ export default function DropdownMenuButton({ text, onClick, href, target, rel })
 
   // If no href is provided, render a regular button that triggers the onClick handler
   return (
-    <Button margin={{ horizontal: "20px", top: "3px" }} onClick={onClick}>
+    <Button margin={{ horizontal: "20px", top: "3px" }} onClick={onClick} disabled={disabled}>
       <Text>{text}</Text>
     </Button>
   );
