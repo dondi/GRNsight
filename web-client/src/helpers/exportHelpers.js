@@ -1,3 +1,6 @@
+import { jsPDF } from "jspdf";
+import { Canvg } from "canvg";
+
 export const exportSVG = svgElement => {
   if (!svgElement) {
     throw new Error("SVG element not found.");
@@ -31,4 +34,53 @@ export const exportPNG = async svgElement => {
     backgroundColor: "white",
     scale: 2,
   });
+};
+
+export const exportPDF = async svgElement => {
+  if (!svgElement) {
+    throw new Error("SVG element not found.");
+  }
+
+  const width = svgElement.clientWidth;
+  const height = svgElement.clientHeight;
+
+  if (!width || !height) {
+    throw new Error("SVG has invalid dimensions.");
+  }
+
+  const canvas = document.createElement("canvas");
+  const scale = 2;
+  canvas.width = width * scale;
+  canvas.height = height * scale;
+
+  const context = canvas.getContext("2d");
+
+  if (!context) {
+    throw new Error("Could not create canvas context.");
+  }
+
+  context.fillStyle = "#ffffff";
+  context.fillRect(0, 0, canvas.width, canvas.height);
+
+  context.scale(scale, scale);
+
+  const serializer = new XMLSerializer();
+  const svgString = serializer.serializeToString(svgElement);
+
+  const renderer = await Canvg.fromString(context, svgString);
+  await renderer.render();
+
+  const imageData = canvas.toDataURL("image/png");
+
+  const orientation = width > height ? "landscape" : "portrait";
+
+  const pdf = new jsPDF({
+    orientation,
+    unit: "px",
+    format: [width, height],
+    hotfixes: ["px_scaling"],
+  });
+
+  pdf.addImage(imageData, "PNG", 0, 0, width, height);
+  pdf.save("grnsight-network.pdf");
 };
