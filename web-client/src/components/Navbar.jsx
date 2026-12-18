@@ -1,7 +1,8 @@
 import { useContext, useEffect, useState } from "react";
 import { Nav, DropButton, Box, Text, Button, TextInput } from "grommet";
-import { Refresh, Checkmark, FolderOpen, CaretRightFill } from "grommet-icons";
+import { Refresh, Checkmark, FolderOpen, CaretRightFill, Image } from "grommet-icons";
 import { GrnStateContext } from "../App";
+import { exportSVG } from "../helpers/exportHelpers";
 import {
   DEMO_TYPES,
   NETWORK_GRN_MODE_FULL,
@@ -90,6 +91,7 @@ export default function Navbar({}) {
     canUndoForceParametersReset,
     forceControlsDisabled,
     updateGraphLayout,
+    networkData,
   } = useContext(GrnStateContext);
 
   const [normalizationDraft, setNormalizationDraft] = useState(edgeWeightNormalization);
@@ -142,7 +144,10 @@ export default function Navbar({}) {
   };
 
   const handleDropContentClick = event => {
-    if (event.target.closest(".demo-dropdown-navbar")) {
+    if (
+      event.target.closest(".demo-dropdown-navbar") ||
+      event.target.closest(".export-image-dropdown-navbar")
+    ) {
       return;
     }
 
@@ -199,6 +204,24 @@ export default function Navbar({}) {
       event.target.value = "";
     }
   };
+
+  const handleExportSVG = () => {
+    const svgElement = document.getElementById("exportContainer");
+
+    if (!svgElement || !svgElement.querySelector(".node")) {
+      console.error("Cannot export SVG: no graph is currently rendered.");
+      return;
+    }
+
+    try {
+      exportSVG(svgElement);
+      setOpenMenu(null);
+    } catch (error) {
+      console.error("SVG export failed:", error);
+    }
+  };
+
+  const isExportDisabled = !demoValue && !networkData;
 
   return (
     <Nav
@@ -605,7 +628,43 @@ export default function Navbar({}) {
         dropContent={
           <div className="dropdown-menu" onClickCapture={handleDropContentClick}>
             <DropdownMenuButton text="Export Data" />
-            <DropdownMenuButton text="Export Image" />
+
+            <DropButton
+              className="export-image-dropdown-navbar"
+              disabled={isExportDisabled}
+              icon={false}
+              label={
+                <Box direction="row" align="center" justify="between" width="100%">
+                  <Box direction="row" align="center">
+                    <Box margin={{ right: "10px" }}>
+                      <Image size="14px" />
+                    </Box>
+                    <Text>Export Image</Text>
+                  </Box>
+
+                  <Box margin={{ left: "20px" }}>
+                    <CaretRightFill size="24px" color={LIGHT_GRAY} />
+                  </Box>
+                </Box>
+              }
+              dropAlign={{ top: "top", bottom: "top", left: "right", right: "left" }}
+              dropContent={
+                <Box className="dropdown-menu" pad={{ horizontal: "20px", vertical: "5px" }}>
+                  <Button pad={{ horizontal: "15px", vertical: "8px" }} onClick={handleExportSVG}>
+                    <Text>SVG</Text>
+                  </Button>
+
+                  <Button disabled pad={{ horizontal: "15px", vertical: "8px" }}>
+                    <Text>PNG</Text>
+                  </Button>
+
+                  <Button disabled pad={{ horizontal: "15px", vertical: "8px" }}>
+                    <Text>PDF</Text>
+                  </Button>
+                </Box>
+              }
+            />
+
             <DropdownMenuButton text="Print" />
           </div>
         }
