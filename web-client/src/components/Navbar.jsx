@@ -2,7 +2,7 @@ import { useContext, useEffect, useState } from "react";
 import { Nav, DropButton, Box, Text, Button, TextInput } from "grommet";
 import { Refresh, Checkmark, FolderOpen, CaretRightFill, Image } from "grommet-icons";
 import { GrnStateContext } from "../App";
-import { exportSVG, exportPNG, exportPDF } from "../helpers/exportHelpers";
+import { exportSVG, exportPNG, exportPDF, printGraph } from "../helpers/exportHelpers";
 import {
   DEMO_TYPES,
   NETWORK_GRN_MODE_FULL,
@@ -250,6 +250,22 @@ export default function Navbar({}) {
       setOpenMenu(null);
     } catch (error) {
       console.error("PDF export failed:", error);
+    }
+  };
+
+  const handlePrint = () => {
+    const svgElement = document.getElementById("exportContainer");
+
+    if (!svgElement || !svgElement.querySelector(".node")) {
+      console.error("Cannot print: no graph is currently rendered.");
+      return;
+    }
+
+    try {
+      printGraph(svgElement);
+      setOpenMenu(null);
+    } catch (error) {
+      console.error("Print failed:", error);
     }
   };
 
@@ -697,7 +713,7 @@ export default function Navbar({}) {
               }
             />
 
-            <DropdownMenuButton text="Print" />
+            <DropdownMenuButton disabled={isExportDisabled} text="Print" onClick={handlePrint} />
           </div>
         }
       />
