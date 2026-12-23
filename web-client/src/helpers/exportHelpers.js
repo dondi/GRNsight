@@ -19,3 +19,16 @@ export const exportSVG = svgElement => {
 
   URL.revokeObjectURL(url);
 };
+
+import { saveSvgAsPng } from "save-svg-as-png";
+
+export const exportPNG = async svgElement => {
+  if (!svgElement) {
+    throw new Error("SVG element not found.");
+  }
+
+  await saveSvgAsPng(svgElement, "grnsight-network.png", {
+    backgroundColor: "white",
+    scale: 2,
+  });
+};
