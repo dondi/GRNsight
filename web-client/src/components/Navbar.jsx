@@ -21,6 +21,9 @@ import {
   WEIGHTS_ALWAYS,
   WEIGHTS_MOUSEOVER,
   WEIGHTS_HIDE,
+  MIN_EDGE_WEIGHT_NORMALIZATION,
+  MAX_EDGE_WEIGHT_NORMALIZATION,
+  ENTER_KEY,
 } from "../helpers/constants";
 import { getNetworkMode, uploadWorkbook } from "../services/api";
 import {
@@ -78,7 +81,18 @@ export default function Navbar({}) {
     adaptive,
     setAdaptive,
     isWeighted,
+    applyEdgeWeightNormalization,
+    resetEdgeWeightNormalization,
   } = useContext(GrnStateContext);
+
+  const [normalizationDraft, setNormalizationDraft] = useState(edgeWeightNormalization);
+  useEffect(() => {
+    setNormalizationDraft(edgeWeightNormalization);
+  }, [edgeWeightNormalization, openMenu]);
+  // openMenu used here because onBlur doesn't trigger when menu is closed through "Esc" key
+
+  const commitNormalization = () =>
+    setNormalizationDraft(applyEdgeWeightNormalization(normalizationDraft));
 
   const edgeTextColor = isWeighted ? undefined : "disabled";
   const coloringControlsDisabled = !isWeighted || !colorOptimal;
@@ -404,7 +418,7 @@ export default function Navbar({}) {
         dropContent={
           <div className="dropdown-menu" onClickCapture={handleDropContentClick}>
             <Box pad={{ horizontal: "20px", vertical: "3px" }}>
-              <Button disabled = {!isWeighted} onClick={() => setColorOptimal(!colorOptimal)}>
+              <Button disabled={!isWeighted} onClick={() => setColorOptimal(!colorOptimal)}>
                 <OptionalCheckmark desiredValue={true} currentValue={colorOptimal} />
                 <Text color={edgeTextColor}>Enable Edge Coloring Based on Weight Values</Text>
               </Button>
@@ -452,18 +466,24 @@ export default function Navbar({}) {
             <DottedLine />
             <Box margin={{ horizontal: "20px", vertical: "3px" }} direction="row">
               <Text color={coloringTextColor}>
-                Edge Weight Normalization Factor (0.0001 - 1000)
+                Edge Weight Normalization Factor ({MIN_EDGE_WEIGHT_NORMALIZATION}-
+                {MAX_EDGE_WEIGHT_NORMALIZATION})
               </Text>{" "}
               <TextInput
-                value={edgeWeightNormalization}
+                value={normalizationDraft}
                 disabled={coloringControlsDisabled}
-                onChange={event => setEdgeWeightNormalization(event.target.value)}
+                onChange={event => setNormalizationDraft(event.target.value)}
+                onBlur={commitNormalization}
+                onKeyDown={event => {
+                  if (event.key === ENTER_KEY) commitNormalization();
+                }}
               />
             </Box>
             <Box pad={{ horizontal: "20px", vertical: "3px" }}>
               <Button
                 disabled={coloringControlsDisabled}
                 pad={{ horizontal: "20px", vertical: "3px" }}
+                onClick={() => setNormalizationDraft(resetEdgeWeightNormalization())}
               >
                 <Text color={coloringTextColor}>Reset Edge Weight Normalization Factor</Text>
               </Button>
@@ -487,15 +507,12 @@ export default function Navbar({}) {
               />
             </Box>
             <Box pad={{ horizontal: "20px", vertical: "3px" }}>
-<<<<<<< HEAD
               <Button
                 disabled={coloringControlsDisabled}
                 pad={{ horizontal: "20px", vertical: "3px" }}
+                onClick={() => setShowGrayEdgesDashed(!showGrayEdgesDashed)}
               >
-=======
-              <Button disabled = {coloringControlsDisabled} pad={{ horizontal: "20px", vertical: "3px" }} onClick={() => setShowGrayEdgesDashed(!showGrayEdgesDashed)} >
                 <OptionalCheckmark desiredValue={true} currentValue={showGrayEdgesDashed} />
->>>>>>> f35808eb (For 1664: implemented gray edge button functionality in nav bar)
                 <Text color={coloringTextColor}>Show Gray Edges as Dashed</Text>
               </Button>
             </Box>
