@@ -25,6 +25,8 @@ import {
   MIN_EDGE_WEIGHT_NORMALIZATION,
   MAX_EDGE_WEIGHT_NORMALIZATION,
   ENTER_KEY,
+  FORCE_GRAPH,
+  GRID_LAYOUT,
 } from "../helpers/constants";
 import { getNetworkMode, uploadWorkbook } from "../services/api";
 import {
@@ -79,6 +81,8 @@ export default function Sidebar({}) {
     resetForceParameters,
     undoForceParametersReset,
     canUndoForceParametersReset,
+    forceControlsDisabled,
+    updateGraphLayout,
   } = useContext(GrnStateContext);
 
   const [normalizationDraft, setNormalizationDraft] = useState(edgeWeightNormalization);
@@ -92,9 +96,9 @@ export default function Sidebar({}) {
   const edgeTextColor = isWeighted ? undefined : "disabled";
   const coloringControlsDisabled = !isWeighted || !colorOptimal;
   const coloringTextColor = coloringControlsDisabled ? "disabled" : undefined;
-  const forceTextColor = lockForceParameters ? "disabled" : undefined;
+  const forceTextColor = forceControlsDisabled ? "disabled" : undefined;
 
-  const undoDisabled = lockForceParameters || !canUndoForceParametersReset;
+  const undoDisabled = forceControlsDisabled || !canUndoForceParametersReset;
   const undoTextColor = undoDisabled ? "disabled" : undefined;
 
   const [uploadError, setUploadError] = useState("");
@@ -247,12 +251,12 @@ export default function Sidebar({}) {
         </Box>
         <Box pad={{ right: "10px", left: "10px", bottom: "10px" }}>
           <Box className="panel-dropdown-container" direction="row" gap="5px">
-            <Button>
+            <Button onClick={() => updateGraphLayout(FORCE_GRAPH)}>
               <Box pad={{ vertical: "6px", horizontal: "10px" }} direction="row" gap="4px">
                 <Text size="14px">Force Graph</Text>
               </Box>
             </Button>
-            <Button>
+            <Button onClick={() => updateGraphLayout(GRID_LAYOUT)}>
               <Box pad={{ vertical: "6px", horizontal: "10px" }} direction="row" gap="4px">
                 <Text size="14px">Grid Layout</Text>
               </Box>
@@ -266,7 +270,7 @@ export default function Sidebar({}) {
               <RangeInput
                 color="blue"
                 value={linkDistance}
-                disabled={lockForceParameters}
+                disabled={forceControlsDisabled}
                 onChange={event => setLinkDistance(event.target.value)}
                 min={1}
                 max={1000}
@@ -279,7 +283,7 @@ export default function Sidebar({}) {
               <RangeInput
                 color="blue"
                 value={charge}
-                disabled={lockForceParameters}
+                disabled={forceControlsDisabled}
                 onChange={event => setCharge(event.target.value)}
                 min={-2000}
                 max={0}
@@ -292,7 +296,7 @@ export default function Sidebar({}) {
             onChange={event => updateLockForceParameters(event.target.checked)}
           />
           <Box className="panel-dropdown-container" gap="5px" margin={{ top: "10px" }}>
-            <Button disabled={lockForceParameters} onClick={resetForceParameters}>
+            <Button disabled={forceControlsDisabled} onClick={resetForceParameters}>
               <Box pad={{ vertical: "6px", horizontal: "10px" }} alignContent="center">
                 <Text size="14px" color={forceTextColor}>
                   Reset Force Parameters

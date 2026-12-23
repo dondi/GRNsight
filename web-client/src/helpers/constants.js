@@ -77,6 +77,10 @@ export const MAX_EDGE_WEIGHT_NORMALIZATION = 1000;
 export const LINK_DIST_DEFAULT_VALUE = 500;
 export const CHARGE_DEFAULT_VALUE = -50;
 
+export const FORCE_GRAPH = "FORCE_GRAPH";
+export const GRID_LAYOUT = "GRID_LAYOUT";
+export const GRID_MARGIN = 10;
+
 // Zoom
 export const ZOOM_DISPLAY_MINIMUM = 25;
 export const ZOOM_MIN_DISPLAY = ZOOM_DISPLAY_MINIMUM;
