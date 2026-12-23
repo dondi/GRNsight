@@ -56,7 +56,7 @@ export default function Navbar({}) {
     charge,
     setCharge,
     lockForceParameters,
-    setLockForceParameters,
+    updateLockForceParameters,
     averageReplicateValuesTop,
     setAverageReplicateValuesTop,
     averageReplicateValuesBottom,
@@ -83,6 +83,9 @@ export default function Navbar({}) {
     isWeighted,
     applyEdgeWeightNormalization,
     resetEdgeWeightNormalization,
+    resetForceParameters,
+    undoForceParametersReset,
+    canUndoForceParametersReset,
   } = useContext(GrnStateContext);
 
   const [normalizationDraft, setNormalizationDraft] = useState(edgeWeightNormalization);
@@ -98,6 +101,9 @@ export default function Navbar({}) {
   const coloringControlsDisabled = !isWeighted || !colorOptimal;
   const coloringTextColor = coloringControlsDisabled ? "disabled" : undefined;
   const forceTextColor = lockForceParameters ? "disabled" : undefined;
+
+  const undoDisabled = lockForceParameters || !canUndoForceParametersReset;
+  const undoTextColor = undoDisabled ? "disabled" : undefined;
 
   const isZoomControlDisabled =
     networkMode !== NETWORK_GRN_MODE_FULL && networkMode !== NETWORK_PPI_MODE_FULL;
@@ -313,7 +319,7 @@ export default function Navbar({}) {
             </Box>
             <DottedLine />
             <Box pad={{ horizontal: "20px", vertical: "3px" }}>
-              <Button onClick={() => setLockForceParameters(!lockForceParameters)}>
+              <Button onClick={() => updateLockForceParameters(!lockForceParameters)}>
                 {/* The literal `true` is set explicitly so the intent is clear: 
                 show the checkmark when currentValue is true. */}
                 <OptionalCheckmark desiredValue={true} currentValue={lockForceParameters} />
@@ -321,13 +327,13 @@ export default function Navbar({}) {
               </Button>
             </Box>
             <Box pad={{ horizontal: "40px", vertical: "3px" }}>
-              <Button disabled={lockForceParameters}>
-                <Text>Reset Force Graph Parameters</Text>
+              <Button disabled={lockForceParameters} onClick={resetForceParameters}>
+                <Text color={forceTextColor}>Reset Force Graph Parameters</Text>
               </Button>
             </Box>
             <Box pad={{ horizontal: "40px", vertical: "3px" }}>
-              <Button disabled={lockForceParameters}>
-                <Text>Undo Reset</Text>
+              <Button disabled={undoDisabled} onClick={undoForceParametersReset}>
+                <Text color={undoTextColor}>Undo Reset</Text>
               </Button>
             </Box>
             <DottedLine />

@@ -51,7 +51,7 @@ export default function Sidebar({}) {
     charge,
     setCharge,
     lockForceParameters,
-    setLockForceParameters,
+    updateLockForceParameters,
     averageReplicateValuesTop,
     setAverageReplicateValuesTop,
     averageReplicateValuesBottom,
@@ -76,6 +76,9 @@ export default function Sidebar({}) {
     isWeighted,
     applyEdgeWeightNormalization,
     resetEdgeWeightNormalization,
+    resetForceParameters,
+    undoForceParametersReset,
+    canUndoForceParametersReset,
   } = useContext(GrnStateContext);
 
   const [normalizationDraft, setNormalizationDraft] = useState(edgeWeightNormalization);
@@ -90,6 +93,9 @@ export default function Sidebar({}) {
   const coloringControlsDisabled = !isWeighted || !colorOptimal;
   const coloringTextColor = coloringControlsDisabled ? "disabled" : undefined;
   const forceTextColor = lockForceParameters ? "disabled" : undefined;
+
+  const undoDisabled = lockForceParameters || !canUndoForceParametersReset;
+  const undoTextColor = undoDisabled ? "disabled" : undefined;
 
   const [uploadError, setUploadError] = useState("");
   const [isUploading, setIsUploading] = useState(false);
@@ -283,17 +289,21 @@ export default function Sidebar({}) {
           <CheckBox
             checked={lockForceParameters}
             label={<Text>Lock Force Parameters</Text>}
-            onChange={event => setLockForceParameters(event.target.checked)}
+            onChange={event => updateLockForceParameters(event.target.checked)}
           />
           <Box className="panel-dropdown-container" gap="5px" margin={{ top: "10px" }}>
-            <Button disabled={lockForceParameters}>
+            <Button disabled={lockForceParameters} onClick={resetForceParameters}>
               <Box pad={{ vertical: "6px", horizontal: "10px" }} alignContent="center">
-                <Text size="14px">Reset Force Parameters</Text>
+                <Text size="14px" color={forceTextColor}>
+                  Reset Force Parameters
+                </Text>
               </Box>
             </Button>
-            <Button disabled={lockForceParameters}>
+            <Button disabled={undoDisabled} onClick={undoForceParametersReset}>
               <Box pad={{ vertical: "6px", horizontal: "10px" }} alignContent="center">
-                <Text size="14px">Undo Reset</Text>
+                <Text size="14px" color={undoTextColor}>
+                  Undo Reset
+                </Text>
               </Box>
             </Button>
           </Box>

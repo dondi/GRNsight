@@ -10,6 +10,8 @@ import {
   ZOOM_DISPLAY_MIDDLE,
   MIN_EDGE_WEIGHT_NORMALIZATION,
   MAX_EDGE_WEIGHT_NORMALIZATION,
+  LINK_DIST_DEFAULT_VALUE,
+  CHARGE_DEFAULT_VALUE,
 } from "./helpers/constants";
 import { initialViewportSize } from "./helpers/viewportHelpers";
 import "./App.css";
@@ -23,9 +25,10 @@ function App() {
   const [networkMode, setNetworkMode] = useState("No Network Selected");
   const [enableNodeColoring, setEnableNodeColoring] = useState(false);
   const [colorOptimal, setColorOptimal] = useState(true);
-  const [linkDistance, setLinkDistance] = useState(500);
-  const [charge, setCharge] = useState(-50);
+  const [linkDistance, setLinkDistance] = useState(LINK_DIST_DEFAULT_VALUE);
+  const [charge, setCharge] = useState(CHARGE_DEFAULT_VALUE);
   const [lockForceParameters, setLockForceParameters] = useState(false);
+  const [forceParameterBackup, setForceParameterBackup] = useState(null);
   const [averageReplicateValuesTop, setAverageReplicateValuesTop] = useState(false);
   const [averageReplicateValuesBottom, setAverageReplicateValuesBottom] = useState(false);
   const [logFoldChangeMax, setLogFoldChangeMax] = useState(3);
@@ -41,6 +44,33 @@ function App() {
   const isWeighted = sheetType === "weighted";
   const [edgeWeightNormalization, setEdgeWeightNormalization] = useState("");
   const [defaultEdgeWeightNormalization, setDefaultEdgeWeightNormalization] = useState("");
+
+  const resetForceParameters = () => {
+    if (
+      Number(linkDistance) === LINK_DIST_DEFAULT_VALUE &&
+      Number(charge) === CHARGE_DEFAULT_VALUE
+    ) {
+      return;
+    }
+    setForceParameterBackup({ linkDistance, charge });
+    setLinkDistance(LINK_DIST_DEFAULT_VALUE);
+    setCharge(CHARGE_DEFAULT_VALUE);
+  };
+
+  const undoForceParametersReset = () => {
+    if (!forceParameterBackup) return;
+    setLinkDistance(forceParameterBackup.linkDistance);
+    setCharge(forceParameterBackup.charge);
+    setForceParameterBackup(null);
+  };
+
+  // Locking discards any pending undo, like in Classic
+  const updateLockForceParameters = locked => {
+    setLockForceParameters(locked);
+    if (locked) {
+      setForceParameterBackup(null);
+    }
+  };
 
   const applyEdgeWeightNormalization = rawValue => {
     const n = Number(rawValue);
@@ -102,6 +132,10 @@ function App() {
     setDefaultEdgeWeightNormalization,
     applyEdgeWeightNormalization,
     resetEdgeWeightNormalization,
+    resetForceParameters,
+    undoForceParametersReset,
+    updateLockForceParameters,
+    canUndoForceParametersReset: forceParameterBackup !== null,
   };
 
   useEffect(() => {
